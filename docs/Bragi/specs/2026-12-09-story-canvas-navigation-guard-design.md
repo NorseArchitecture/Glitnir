@@ -78,10 +78,17 @@ The contract, which the tests pin:
 - The notice element carries `role="status"` and `data-story-navigation="{target}"`.
 - `{target}` is the path and query for a same-origin target, the full URL otherwise.
 - It renders outside `div.preview-story-area`, so the story's own markup is untouched.
+- It is inside the visible canvas the moment it appears, in full, with no scrolling. *(Added 2026-12-09 after the visual check, see the amendment below.)*
 - It reads as catalog chrome, not as part of the component under preview.
 - A later prevented navigation replaces it. An allowed move (the canvas going to another story) clears it. BlazingStory moves a pooled iframe to the next story inside the same document, and the layout instance may well survive that move; whether it does was not verified and the design does not depend on it. The observable is the contract: after a move within the same iframe document, no notice. §4 proves it in a reused canvas, not merely in whichever canvas is visible next.
 
 The skin is a plain paragraph styled by the layout's own scoped CSS over the design tokens: a dashed neutral border, small type, the target in monospace. The canvas page links the host's style bundle (`Hosting.Stories/Components/Pages/IFramePage.razor`), which carries Bragi's scoped styles with it, so no FluentUI component is needed and the notice cannot be mistaken for one. This is Bragi's first scoped stylesheet, so the browser fact checks one computed style to prove the bundle reaches the canvas. Wording and exact styling may change without touching this spec; the role, the hook and the placement may not.
+
+**Amendment, 2026-12-09: the notice is pinned to the bottom of the canvas viewport.** As first shipped (Bragi v0.0.18) the notice sat in the flow after the story. The visual check found a reader never saw it. BlazingStory's canvas `body` is `overflow: hidden`, and most stories fill the canvas height, so the notice landed below the fold where a reader cannot scroll: measured in Chromium against the real host, its intersection with the viewport was zero for Register, Forgot Password, Reset Password and Rename Passkey at 1440×900 and 1920×1400. The browser tests had passed because they asserted that the notice exists, not that it is visible.
+
+The notice is now `position: fixed` at the bottom of the canvas viewport, inset by the spacing token on three sides, with the surface and text tokens as its background and color so it stays legible over the story. The same measurement then gives full intersection in every case, including under BlazingStory's zoom (which is CSS `zoom` on `body`). The browser theory asserts it with `ToBeInViewportAsync` at ratio 1, before anything scrolls the frame.
+
+One cost, accepted: while a navigation is held, the notice covers a strip about 40px high at the bottom of the story. In a short canvas that can sit over the story's last control (Register's submit button with the addon panel open at 900px). It clears when the reader moves to another story. A dismiss control would remove the cost and is not part of this change.
 
 This differs on purpose from `RecordingSessionTransition`, which stays silent for Login and Logout. Surfacing those transitions through the same notice would be a consistent follow-up. It is not part of this work.
 
