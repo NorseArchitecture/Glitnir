@@ -1169,15 +1169,17 @@ Timings of 2026-12-09, `Measure-Command` around each `dotnet test … --no-build
 
 **Table 3 — CI (Task 8, released packages, Release).** Every figure comes from the one run named here.
 
-PR head SHA: ____  Run id: ____  (`headSha` of the run equals the PR head: yes / no)
+PR: Yggdrasil #318. PR head SHA: `c7b1c4e5fd2e8db602931165a6ec3753a061a8f6`. Run id: 48301547548 (`pull_request` event, completed, success). `headSha` of the run equals the PR head: yes.
 
 | Ceiling | Limit | Figure | What the figure is | Headroom | Action |
 |---|---|---|---|---|---|
-| "Test browser hosts" step (both suites) | 5 min | | measured | | |
-| Job | 10 min | | measured | | |
-| Fixture aggregate: Stories suite duration | 5 min | | upper bound on the fixture interval | | |
-| Fixture aggregate: interval, local reading | 5 min | | measured locally; only if the bound leaves under a minute | | |
-| Fixture aggregate: interval, CI reading | 5 min | | measured in CI; only if asked for and approved | | |
+| "Test browser hosts" step (both suites) | 5 min | 2m 16s | measured | 2m 44s | none |
+| Job | 10 min | 4m 40s | measured | 5m 20s | none |
+| Fixture aggregate: Stories suite duration | 5 min | 2m 00.6s | upper bound on the fixture interval | at least 2m 59s | none |
+| Fixture aggregate: interval, local reading | 5 min | not taken | the bound leaves more than a minute | | |
+| Fixture aggregate: interval, CI reading | 5 min | not taken | the bound leaves more than a minute | | |
+
+Read 2026-12-09 from the run's step timestamps and the runner's own summaries. The step ran 12:28:33Z to 12:30:49Z and the job 12:26:11Z to 12:30:51Z. `Hosting.Web.Server.Tests` reported 13.7 s (6 total, 2 passed, 4 skipped, 0 failed); `Hosting.Stories.Tests` reported 2m 00.6s (6 passed, 0 failed, 0 skipped). This was the first run against the published Bragi 0.0.18 package, so it is also the released-package proof of the scoped-style assertion. Against the pre-change baseline the step grew from 1m46s–2m01s to 2m16s and the job from 3m44s–4m16s to 4m40s. Every margin is over a minute: no timeout was raised and no test was made cheaper.
 
 ## Self-check against the spec
 

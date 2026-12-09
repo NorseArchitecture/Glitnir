@@ -1,7 +1,7 @@
 # Story-Canvas Navigation Guard — A Story Stays on Its Story
 
 **Date:** 2026-12-09
-**Status:** Approved design, greenlit for planning 2026-12-09. Plan: `../plans/2026-12-09-story-canvas-navigation-guard.md`
+**Status:** Shipped 2026-12-09: Bragi v0.0.18 (Bragi #48), then Yggdrasil #318. Plan, with the red-run, timing and CI evidence: `../plans/2026-12-09-story-canvas-navigation-guard.md`
 **Owner:** Buvy
 **Realm:** Bragi (`Norse.DesignSystem.Stories`), with a one-parameter host change and a browser fact in Yggdrasil (`Hosting.Stories`)
 
